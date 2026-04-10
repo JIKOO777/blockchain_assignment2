@@ -1,0 +1,467 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_tokenA",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_tokenB",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "ImbalancedDeposit",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "InsufficientLPBalance",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "InsufficientOutput",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "InvalidToken",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ZeroAmount",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ZeroLiquidity",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "provider",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountA",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountB",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "lpMinted",
+						"type": "uint256"
+					}
+				],
+				"name": "LiquidityAdded",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "provider",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountA",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountB",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "lpBurned",
+						"type": "uint256"
+					}
+				],
+				"name": "LiquidityRemoved",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "trader",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "tokenIn",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountIn",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "address",
+						"name": "tokenOut",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountOut",
+						"type": "uint256"
+					}
+				],
+				"name": "Swap",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountADesired",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountBDesired",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "minLP",
+						"type": "uint256"
+					}
+				],
+				"name": "addLiquidity",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "lpMinted",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountIn",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "rIn",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "rOut",
+						"type": "uint256"
+					}
+				],
+				"name": "getAmountOut",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountOut",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getReserves",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "rA",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "rB",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "totalLP",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "lpToken",
+				"outputs": [
+					{
+						"internalType": "contract LPToken",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "lpAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "minA",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "minB",
+						"type": "uint256"
+					}
+				],
+				"name": "removeLiquidity",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountA",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountB",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "reserveA",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "reserveB",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "tokenIn",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountIn",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "minAmountOut",
+						"type": "uint256"
+					}
+				],
+				"name": "swap",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountOut",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "tokenA",
+				"outputs": [
+					{
+						"internalType": "contract MockERC20",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "tokenB",
+				"outputs": [
+					{
+						"internalType": "contract MockERC20",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"addLiquidity(uint256,uint256,uint256)": {
+					"details": "First provider sets the ratio; subsequent providers must match.",
+					"params": {
+						"amountADesired": "Amount of tokenA to deposit.",
+						"amountBDesired": "Amount of tokenB to deposit.",
+						"minLP": "Minimum LP tokens to receive (slippage guard)."
+					},
+					"returns": {
+						"lpMinted": "      LP tokens minted to msg.sender."
+					}
+				},
+				"removeLiquidity(uint256,uint256,uint256)": {
+					"params": {
+						"lpAmount": "LP tokens to burn.",
+						"minA": "Minimum tokenA to receive.",
+						"minB": "Minimum tokenB to receive."
+					},
+					"returns": {
+						"amountA": "   tokenA returned.",
+						"amountB": "   tokenB returned."
+					}
+				},
+				"swap(address,uint256,uint256)": {
+					"params": {
+						"amountIn": "Exact amount of tokenIn to send.",
+						"minAmountOut": "Minimum output required (slippage protection).",
+						"tokenIn": "Address of the input token (must be tokenA or tokenB)."
+					},
+					"returns": {
+						"amountOut": "   Amount of output token sent to caller."
+					}
+				}
+			},
+			"title": "AMM",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"addLiquidity(uint256,uint256,uint256)": {
+					"notice": "Add liquidity to the pool."
+				},
+				"getAmountOut(uint256,uint256,uint256)": {
+					"notice": "Compute output amount given input amount and current reserves.         Uses constant-product formula with 0.3 % fee:           amountOut = (amountIn * 997 * rOut) / (rIn * 1000 + amountIn * 997)"
+				},
+				"getReserves()": {
+					"notice": "Returns current reserves (rA, rB) and total LP supply."
+				},
+				"removeLiquidity(uint256,uint256,uint256)": {
+					"notice": "Remove liquidity by burning LP tokens."
+				},
+				"swap(address,uint256,uint256)": {
+					"notice": "Swap an exact amount of one token for the other."
+				}
+			},
+			"notice": "Constant-product automated market maker (x * y = k).  Features  ─────────  • addLiquidity()    – deposit tokenA + tokenB proportionally, receive LP tokens  • removeLiquidity() – burn LP tokens, withdraw proportional reserves  • swap()            – swap one token for the other with 0.3 % fee  • getAmountOut()    – pure helper: quote output given input amount  • Slippage guard    – every swap accepts a minAmountOut parameter  Fee maths  ─────────  amountInWithFee = amountIn * 997  amountOut       = (amountInWithFee * reserveOut) /                    (reserveIn * 1000 + amountInWithFee)  The 0.3 % fee stays in the pool, so k grows monotonically after each swap,  rewarding existing LPs.",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"src/AMM.sol": "AMM"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"src/AMM.sol": {
+			"keccak256": "0xc490ee05d1c5710d9eaf7cb7191d795b5f53cb4ee9a647b5bc19b2419a5bcc9c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ba85aec715c0109a6956c8ef65c6ff180ac4f9014a0d8d10f8a751637bd7f6b2",
+				"dweb:/ipfs/QmdN69c7YTndTeJtqYLjV3heHC3zqzeSYBpfEZdFhwCHug"
+			]
+		},
+		"src/LPToken.sol": {
+			"keccak256": "0xa9f94842dee0bfe7a7aadf67f6af76b5fab3ab32ec87729f44cceb1f696e93a3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://fe9475bfdf62c1b1d0538c0442e8e8e142078641f806ba6c9d6e61ca0df3b690",
+				"dweb:/ipfs/QmWMKWZGSFwomCcnYgxP4qJ9UmfV9Y4D71YaYdEzSv59WV"
+			]
+		},
+		"src/MockERC20.sol": {
+			"keccak256": "0xf4297519262d43f11fe54e6f538b5ff2bf5c5bf81d1884db8c52edc10aa019aa",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://60ebf6850042d79d7ede64b147993af007d3d00cc8edde481177b1cfcf2d0225",
+				"dweb:/ipfs/QmWoaJUzYkSUnFgXtXFrdMt66TuohmzJSaWva9ULRZevf7"
+			]
+		}
+	},
+	"version": 1
+}

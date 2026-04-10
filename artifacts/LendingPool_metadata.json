@@ -1,0 +1,465 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_asset",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "ExceedsLTV",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "HealthFactorOk",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "HealthFactorTooLow",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "InsufficientCollateral",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "InsufficientDeposit",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "NoDebt",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ZeroAmount",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "Borrowed",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "Deposited",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "liquidator",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "debtRepaid",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "collateralSeized",
+						"type": "uint256"
+					}
+				],
+				"name": "Liquidated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "Repaid",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "Withdrawn",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "ANNUAL_RATE_BPS",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "LIQUIDATION_BONUS",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "LIQUIDATION_CLOSE",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "LTV_RATIO",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "PRECISION",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "SECONDS_PER_YEAR",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "asset",
+				"outputs": [
+					{
+						"internalType": "contract MockERC20",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "borrow",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "deposit",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					}
+				],
+				"name": "healthFactor",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "borrower",
+						"type": "address"
+					}
+				],
+				"name": "liquidate",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					}
+				],
+				"name": "pendingInterest",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "positions",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "deposited",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "borrowed",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "lastInterestUpdate",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "interestAccrued",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "repay",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "withdraw",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"liquidate(address)": {
+					"params": {
+						"borrower": "The address to liquidate."
+					}
+				}
+			},
+			"title": "LendingPool",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"borrow(uint256)": {
+					"notice": "Borrow `amount` against deposited collateral (max 75 % LTV)."
+				},
+				"deposit(uint256)": {
+					"notice": "Deposit `amount` of the asset as collateral."
+				},
+				"healthFactor(address)": {
+					"notice": "Returns health factor scaled by 1e18.         healthFactor >= 1e18 → safe; < 1e18 → liquidatable."
+				},
+				"liquidate(address)": {
+					"notice": "Liquidate an undercollateralised position.         Liquidator repays 50 % of the borrower's debt and receives         the equivalent collateral + 10 % bonus."
+				},
+				"pendingInterest(address)": {
+					"notice": "Pending interest for `user` if accrued now."
+				},
+				"repay(uint256)": {
+					"notice": "Repay `amount` of debt (can be partial or full)."
+				},
+				"withdraw(uint256)": {
+					"notice": "Withdraw `amount` of collateral (only if health factor stays > 1 after)."
+				}
+			},
+			"notice": "Simplified over-collateralised lending pool.  Mechanics  ──────────  • Users deposit a single ERC-20 collateral token.  • Max borrow = 75 % of deposited collateral (LTV = 0.75).  • Interest accrues per-second using a simple linear model.  • Health factor = (collateral * 1e18) / debt.  HF < 1e18 → liquidatable.  • Liquidators repay 50 % of the debt and receive collateral + 10 % bonus.  Interest model (linear)  ───────────────────────  annualRate  = 5 % (5e16 in 1e18 scale)  perSecond   = annualRate / SECONDS_PER_YEAR  accruedDebt = principal * (1 + perSecond * elapsedSeconds)",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"src/LendingPool.sol": "LendingPool"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"src/LendingPool.sol": {
+			"keccak256": "0x58b3cf523d8adc91b0add059cee8ed64f4746f9980f788c818add03b442cb7be",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ea07c97edd965bb87ec24fd58cb71662bd73d52f28181c60be38596bb504db0c",
+				"dweb:/ipfs/QmRPaxz9ncw5vwWvjcyAQ1njybgKFvTSkPYv2UzH5RR7n9"
+			]
+		},
+		"src/MockERC20.sol": {
+			"keccak256": "0xf4297519262d43f11fe54e6f538b5ff2bf5c5bf81d1884db8c52edc10aa019aa",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://60ebf6850042d79d7ede64b147993af007d3d00cc8edde481177b1cfcf2d0225",
+				"dweb:/ipfs/QmWoaJUzYkSUnFgXtXFrdMt66TuohmzJSaWva9ULRZevf7"
+			]
+		}
+	},
+	"version": 1
+}

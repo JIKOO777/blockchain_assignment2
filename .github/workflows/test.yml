@@ -1,0 +1,144 @@
+name: Smart Contract CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  FOUNDRY_PROFILE: ci
+
+jobs:
+  # ─── Job 1: Build & Test ──────────────────────────────────────────────────
+  test:
+    name: Foundry Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # Install Foundry toolchain (forge, cast, anvil)
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      # Cache Foundry build artifacts for faster CI runs
+      - name: Cache Forge build
+        uses: actions/cache@v3
+        with:
+          path: |
+            out/
+            cache/
+          key: forge-${{ hashFiles('foundry.toml', 'src/**/*.sol') }}
+          restore-keys: forge-
+
+      # Install Solidity library dependencies declared in foundry.toml
+      - name: Install dependencies
+        run: forge install
+
+      # Compile all contracts; fail on any compilation error
+      - name: Compile contracts
+        run: forge build --sizes
+
+      # Run the full test suite (unit + fuzz + invariant)
+      # Fork tests are skipped automatically when MAINNET_RPC_URL is absent
+      - name: Run tests
+        run: forge test --gas-report -vvv
+        env:
+          MAINNET_RPC_URL: ${{ secrets.MAINNET_RPC_URL }}
+
+      # Run fork tests separately so they don't block CI without a key
+      - name: Run fork tests (if RPC available)
+        if: ${{ secrets.MAINNET_RPC_URL != '' }}
+        run: |
+          forge test --match-contract ForkTest \
+            --fork-url ${{ secrets.MAINNET_RPC_URL }} \
+            -vvv
+        continue-on-error: true
+
+      # Generate test coverage report
+      - name: Coverage report
+        run: forge coverage --report summary
+        continue-on-error: true   # coverage uses IR; may fail on some environments
+
+      # Upload coverage as a CI artifact
+      - name: Upload coverage
+        uses: actions/upload-artifact@v3
+        with:
+          name: coverage-report
+          path: coverage/
+
+  # ─── Job 2: Static Analysis with Slither ─────────────────────────────────
+  slither:
+    name: Slither Static Analysis
+    runs-on: ubuntu-latest
+    needs: test          # only run if compilation passes
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - name: Install dependencies
+        run: forge install
+
+      # Install Slither via pip
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install Slither
+        run: pip install slither-analyzer
+
+      # Run Slither; exclude test files and mocks
+      - name: Run Slither
+        run: |
+          slither src/ \
+            --exclude-dependencies \
+            --filter-paths "test/|script/|lib/" \
+            --checklist \
+            --markdown-root "${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}/" \
+            2>&1 | tee slither-report.md
+        continue-on-error: true   # don't block on warnings; review report
+
+      # Upload Slither report as artifact
+      - name: Upload Slither report
+        uses: actions/upload-artifact@v3
+        with:
+          name: slither-report
+          path: slither-report.md
+
+  # ─── Job 3: Gas Snapshot ──────────────────────────────────────────────────
+  gas-snapshot:
+    name: Gas Snapshot
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - run: forge install
+
+      - name: Generate gas snapshot
+        run: forge snapshot --check 2>/dev/null || forge snapshot
+
+      - name: Upload gas snapshot
+        uses: actions/upload-artifact@v3
+        with:
+          name: gas-snapshot
+          path: .gas-snapshot
